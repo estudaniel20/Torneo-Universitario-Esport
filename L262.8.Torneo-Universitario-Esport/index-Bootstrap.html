@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torneo Universitario de E-Sports - Bootstrap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <div id="app-bootstrap" class="container mt-5">
+    <h2 class="mb-4">🎮 Torneo Universitario de E-Sports</h2>
+    <button type="button" class="btn btn-primary mb-3" id="body_btNuevaInscripcion">Nueva Inscripción</button>
+    <hr>
+
+    <!-- Tabla de inscripciones procesadas -->
+    <table class="table table-striped table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>Participante / Equipo</th>
+          <th class="text-end">Monto a Pagar</th>
+          <th class="text-end">Estaciones</th>
+        </tr>
+      </thead>
+      <tbody id="body_tbInscripciones">
+        <!-- Las filas se agregan dinámicamente -->
+      </tbody>
+    </table>
+
+    <!-- Resumen del torneo -->
+    <div class="card mt-3">
+      <div class="card-header fw-bold">Resumen del Torneo</div>
+      <div class="card-body">
+        <p class="mb-1">Pozo total recaudado:
+          <span id="body_lblPozoTotal" class="fw-bold text-success">$0.00</span>
+        </p>
+        <p class="mb-1">Porcentaje de inscripciones en Escuadra:
+          <span id="body_lblPorcentajeEscuadra" class="fw-bold text-info">0.00%</span>
+        </p>
+        <p class="mb-1">Porcentaje de escuadras con coach:
+          <span id="body_lblPorcentajeCoach" class="fw-bold text-primary">0.00%</span>
+        </p>
+        <p class="mb-0">Total de estaciones requeridas:
+          <span id="body_lblTotalEstaciones" class="fw-bold text-warning">0</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Formulario de Inscripción -->
+  <div class="modal fade" id="inscripcion" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">📋 Registrar Inscripción</h5>
+        </div>
+        <div class="modal-body">
+
+          <div class="mb-2">
+            <label class="form-label">Nombre del Participante o Equipo:</label>
+            <input type="text" class="form-control" id="ins_inNombre" placeholder="Ej: Team Alpha o Carlos">
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Categoría:</label>
+            <select class="form-select" id="ins_selTipo">
+              <option value="individual">Individual</option>
+              <option value="escuadra">Escuadra</option>
+            </select>
+          </div>
+
+          <!-- Solo visible para Individual -->
+          <div class="mb-2" id="ins_rowMiembroClub">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="ins_chkMiembroClub">
+              <label class="form-check-label" for="ins_chkMiembroClub">
+                Miembro del club organizador (25% desc. y +1 estación de análisis/coach)
+              </label>
+            </div>
+          </div>
+
+          <!-- Solo visible para Escuadra -->
+          <div class="mb-2" id="ins_rowSuplentes" hidden>
+            <label class="form-label">Jugadores Suplentes:</label>
+            <input type="number" class="form-control" id="ins_inSuplentes" placeholder="Ej: 2" min="0" value="0">
+
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox" id="ins_chkTieneCoach">
+              <label class="form-check-label" for="ins_chkTieneCoach">
+                Cuenta con entrenador (Coach)
+              </label>
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="ins_btCancelar">Cancelar</button>
+          <button type="button" class="btn btn-success" id="ins_btAceptar">Registrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script type="module">
+    import cTorneo from "./dist/controllers/cTorneo.js";
+    import cInscripcion from "./dist/controllers/cInscripcion.js";
+
+    import vTorneoBootstrap from "./dist/views/vTorneoBootstrap.js";
+    import vInscripcionBootstrap from "./dist/views/vInscripcionBootstrap.js";
+
+    // 1. Instanciar las vistas
+    const vistaTorneo = new vTorneoBootstrap();
+    const vistaInscripcion = new vInscripcionBootstrap();
+
+    // 2. Inyectar vistas en los controladores
+    const controladorInscripcion = new cInscripcion(vistaInscripcion);
+    new cTorneo(vistaTorneo, controladorInscripcion);
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torneo Universitario de E-Sports - HTML Plano</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    #inscripcion { margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 340px; }
+    #body_listaInscripciones { margin: 10px 0; }
+    #resumen { margin-top: 15px; border: 1px solid #aaa; padding: 10px; background: #f9f9f9; }
+    label { display: block; margin: 6px 0 2px; }
+    input[type="text"], input[type="number"], select { width: 100%; padding: 4px; box-sizing: border-box; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+    button { margin: 4px 2px; padding: 6px 14px; cursor: pointer; }
+  </style>
+</head>
+
+<body>
+
+  <section id="body">
+    <h2>🎮 Torneo Universitario de E-Sports (HTML Plano)</h2>
+    <button id="body_btNuevaInscripcion">Nueva Inscripción</button>
+    <hr>
+
+    <div id="body_listaInscripciones">
+      <!-- Las inscripciones procesadas aparecen aquí -->
+    </div>
+
+    <div id="resumen">
+      <strong>Resumen del Torneo</strong><br>
+      Pozo total recaudado: <span id="body_lblPozoTotal">$0.00</span><br>
+      % Inscripciones en Escuadra: <span id="body_lblPorcentajeEscuadra">0.00%</span><br>
+      % Escuadras con coach: <span id="body_lblPorcentajeCoach">0.00%</span><br>
+      Total de estaciones requeridas: <span id="body_lblTotalEstaciones">0</span>
+    </div>
+  </section>
+
+  <!-- Formulario de ingreso de inscripción (oculto inicialmente) -->
+  <section id="inscripcion" hidden>
+    <h5>📋 Registrar Inscripción</h5>
+
+    <label>Nombre del Participante o Equipo:
+      <input type="text" id="ins_inNombre" placeholder="Ej: Team Alpha o Carlos">
+    </label>
+
+    <label>Categoría:
+      <select id="ins_selTipo">
+        <option value="individual">Individual</option>
+        <option value="escuadra">Escuadra</option>
+      </select>
+    </label>
+
+    <!-- Solo para Individual -->
+    <div class="check-row" id="ins_rowMiembroClub">
+      <input type="checkbox" id="ins_chkMiembroClub">
+      <label for="ins_chkMiembroClub" style="display:inline; margin:0;">Miembro del club organizador (25% desc. y +1 estación)</label>
+    </div>
+
+    <!-- Solo para Escuadra -->
+    <div id="ins_rowSuplentes" hidden>
+      <label>Jugadores Suplentes:
+        <input type="number" id="ins_inSuplentes" placeholder="Ej: 2" min="0" value="0">
+      </label>
+
+      <div class="check-row">
+        <input type="checkbox" id="ins_chkTieneCoach">
+        <label for="ins_chkTieneCoach" style="display:inline; margin:0;">Cuenta con entrenador (Coach)</label>
+      </div>
+    </div>
+
+    <br>
+    <button id="ins_btCancelar">Cancelar</button>
+    <button id="ins_btAceptar">Registrar</button>
+  </section>
+
+  <script type="module">
+    import cTorneo from "./dist/controllers/cTorneo.js";
+    import cInscripcion from "./dist/controllers/cInscripcion.js";
+
+    import vTorneoPlain from "./dist/views/vTorneoPlain.js";
+    import vInscripcionPlain from "./dist/views/vInscripcionPlain.js";
+
+    // 1. Instanciar las vistas
+    const vistaTorneo = new vTorneoPlain();
+    const vistaInscripcion = new vInscripcionPlain();
+
+    // 2. Inyectar vistas en los controladores
+    const controladorInscripcion = new cInscripcion(vistaInscripcion);
+    new cTorneo(vistaTorneo, controladorInscripcion);
+  </script>
+</body>
+
+</html>
